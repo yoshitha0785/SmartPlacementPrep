@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Interview Simulator | Smart Placement Preparation System</title>
+  <meta name="description" content="AI-powered campus placement interview simulator with speech recording, structural feedback, and model answers.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link">Technical</a></li>
+        <li><a href="interview.html" class="nav-link active">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="max-width: 960px;">
+      
+      <div class="dashboard-header">
+        <div>
+          <h2>Mock Interview Prep Simulator 🎙️</h2>
+          <p>Practice speaking your responses and receive AI structural evaluation</p>
+        </div>
+        <div>
+          <select id="interview-q-select" class="form-select" style="min-width: 280px;"></select>
+        </div>
+      </div>
+
+      <!-- Question Prompt Card -->
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <span class="badge badge-primary" id="interview-q-topic">HR & Behavioral</span>
+          <span class="badge badge-success" id="interview-q-diff">Easy</span>
+        </div>
+        <h3 id="interview-q-title" style="font-size: 1.4rem; margin-bottom: 0.5rem;">Loading Question...</h3>
+        <p id="interview-q-desc" style="color: var(--text-secondary); line-height: 1.6;"></p>
+      </div>
+
+      <!-- Recording & Response Card -->
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+          <h3>Your Spoken / Written Response</h3>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <span id="rec-timer-text" style="font-family: var(--font-mono); color: var(--accent-rose); font-size: 0.9rem; font-weight: 600;"></span>
+            <button id="btn-record-mic" class="btn btn-secondary btn-sm">🎙 Start Speaking (Mic)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <textarea 
+            id="interview-transcript-input" 
+            class="form-textarea" 
+            rows="6" 
+            placeholder="Click 'Start Speaking' or type your response here in full sentences..."
+          ></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+          <button id="btn-evaluate-response" class="btn btn-primary">
+            ✨ Evaluate with AI
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Evaluation Feedback Card (Hidden by default) -->
+      <div id="interview-evaluation-card" class="glass-card" style="display: none; border-color: var(--primary);">
+        <div class="section-title">
+          <h3>AI Evaluation Report</h3>
+          <span class="badge badge-success">Analyzed</span>
+        </div>
+
+        <div class="metrics-grid" style="margin-bottom: 1.5rem;">
+          <div class="metric-card" style="padding: 1rem;">
+            <div class="metric-info">
+              <h3 id="eval-score" style="color: var(--primary);">85%</h3>
+              <p>Overall Score</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding: 1rem;">
+            <div class="metric-info">
+              <h3 id="eval-coverage" style="color: var(--accent-emerald);">80%</h3>
+              <p>Keyword Match</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding: 1rem;">
+            <div class="metric-info">
+              <h3 id="eval-clarity" style="color: var(--secondary);">90%</h3>
+              <p>Clarity & Length</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem;">💡 Constructive AI Feedback:</h4>
+          <ul id="eval-feedback-list" style="margin-left: 1.5rem; color: var(--text-secondary); line-height: 1.7;">
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem; color: #818CF8;">🌟 Model Answer:</h4>
+          <div id="eval-model-answer" class="code-block-preview" style="color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;"></div>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom: 0.5rem; color: #38BDF8;">🔑 Key Evaluation Points:</h4>
+          <div id="eval-key-points" style="font-size: 0.9rem; color: var(--text-secondary);"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/interview.js"></script>
+</body>
+</html>

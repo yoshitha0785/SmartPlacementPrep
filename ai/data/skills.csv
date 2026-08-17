@@ -1,0 +1,11 @@
+skill_id,skill_name,category,target_company_tier,min_mastery_threshold,importance_weight
+1,Quantitative Aptitude,aptitude,Tier_1_Product,80,0.20
+2,Logical Reasoning,reasoning,Tier_1_Product,80,0.20
+3,Core CS (DBMS, OS, CN),technical,Tier_1_Product,85,0.25
+4,Data Structures & Algorithms,coding,Tier_1_Product,90,0.35
+5,Quantitative Aptitude,aptitude,Tier_2_Service,70,0.30
+6,Logical Reasoning,reasoning,Tier_2_Service,70,0.30
+7,Core CS (DBMS, OS, CN),technical,Tier_2_Service,65,0.20
+8,Data Structures & Algorithms,coding,Tier_2_Service,60,0.20
+9,Interview & Communication,interview,Tier_1_Product,85,0.20
+10,Interview & Communication,interview,Tier_2_Service,70,0.20

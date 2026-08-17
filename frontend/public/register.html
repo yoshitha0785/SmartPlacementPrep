@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | Smart Placement Preparation System</title>
+  <meta name="description" content="Register for AI-powered placement preparation, diagnostic tests, and Java coding practice.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card" style="max-width: 540px;">
+      <div class="auth-header">
+        <h1>Create Student Account ✨</h1>
+        <p>Set up your profile to start personalized AI preparation</p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="reg_fullname">Full Name *</label>
+          <input type="text" id="reg_fullname" class="form-input" placeholder="e.g. Alex Morgan" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_email">College / Personal Email *</label>
+          <input type="email" id="reg_email" class="form-input" placeholder="e.g. alex@college.edu" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="reg_username">Username *</label>
+            <input type="text" id="reg_username" class="form-input" placeholder="e.g. alex2026" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg_password">Password *</label>
+            <input type="password" id="reg_password" class="form-input" placeholder="Min. 6 chars" required>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-register-submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          Create Free Account 🚀
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html">Sign In</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

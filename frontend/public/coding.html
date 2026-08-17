@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Coding IDE | Smart Placement Preparation System</title>
+  <meta name="description" content="Online Java compiler and algorithmic problem solving workspace with real-time test case execution.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/coding.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link active">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link">Technical</a></li>
+        <li><a href="interview.html" class="nav-link">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <main style="padding-top: 70px;">
+    <div class="container" style="max-width: 100%; padding: 0 1rem;">
+      <div class="coding-container">
+        
+        <!-- Left Panel: Problem Statement -->
+        <section class="problem-panel">
+          <div class="panel-header">
+            <select id="coding-problem-select" class="form-select" style="max-width: 260px; padding: 0.4rem 0.6rem; font-size: 0.85rem;">
+              <!-- Populated by coding.js -->
+            </select>
+            <span class="badge badge-success" id="problem-difficulty-badge">Easy</span>
+          </div>
+          
+          <div class="panel-body">
+            <h2 id="problem-title" style="font-size: 1.3rem; margin-bottom: 0.75rem;">Loading Problem...</h2>
+            <div id="problem-description" class="problem-desc"></div>
+
+            <div class="problem-section-title">Constraints</div>
+            <div id="problem-constraints" class="code-block-preview"></div>
+
+            <div class="problem-section-title">Input Format</div>
+            <div id="problem-input-format" class="code-block-preview"></div>
+
+            <div class="problem-section-title">Output Format</div>
+            <div id="problem-output-format" class="code-block-preview"></div>
+          </div>
+        </section>
+
+        <!-- Right Panel: IDE & Test Console -->
+        <section class="ide-panel">
+          <div class="ide-toolbar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-weight: 600; font-size: 0.9rem; color: #818CF8;">☕ Java (OpenJDK 17)</span>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <button id="btn-run-code" class="btn btn-secondary btn-sm">▶ Run Code</button>
+              <button id="btn-submit-code" class="btn btn-primary btn-sm">🚀 Submit Solution</button>
+            </div>
+          </div>
+
+          <div class="editor-area">
+            <textarea 
+              id="code-editor" 
+              class="code-editor-textarea" 
+              spellcheck="false"
+              placeholder="// Write your Java solution here..."
+            ></textarea>
+          </div>
+
+          <!-- Bottom Console Tray -->
+          <div class="console-tray">
+            <div class="console-tabs">
+              <button class="tab-btn active">Test Cases</button>
+              <button class="tab-btn">Console Output</button>
+            </div>
+            <div class="console-content">
+              <div class="testcase-pill-container" id="testcase-pills">
+                <!-- Case pills populated dynamically -->
+              </div>
+              <div id="console-output-view" style="font-family: var(--font-mono); color: var(--text-secondary); line-height: 1.5;">
+                <div><strong>Sample Input:</strong></div>
+                <pre id="tc-input-view" style="color: #38BDF8; margin-bottom: 0.5rem;"></pre>
+                <div><strong>Expected Output:</strong></div>
+                <pre id="tc-expected-view" style="color: #34D399;"></pre>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/coding.js"></script>
+</body>
+</html>

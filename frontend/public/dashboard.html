@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Smart Placement Preparation System</title>
+  <meta name="description" content="View your AI placement readiness index, category mastery breakdown, active streaks, and recent mock test performance.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <!-- Chart.js for Radar & Accuracy Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link">Technical</a></li>
+        <li><a href="interview.html" class="nav-link">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="container">
+      
+      <!-- Welcome Header -->
+      <div class="dashboard-header">
+        <div class="dashboard-welcome">
+          <h1>Welcome, <span id="user-welcome-name" style="background: var(--gradient-brand); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Student</span> 👋</h1>
+          <p>Your AI-driven campus placement readiness overview and action items</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <span class="badge badge-primary" id="predicted-tier-badge">Tier 1 Product</span>
+          <a href="profile.html" class="btn btn-secondary btn-sm">Edit Profile ⚙️</a>
+        </div>
+      </div>
+
+      <!-- Metrics Row -->
+      <div class="metrics-grid">
+        
+        <div class="metric-card">
+          <div class="metric-icon indigo">🎯</div>
+          <div class="metric-info">
+            <h3 id="readiness-score-val">78.5%</h3>
+            <p>Readiness Index</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon amber">🔥</div>
+          <div class="metric-info">
+            <h3 id="streak-count-val">5 Days</h3>
+            <p>Daily Streak</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon cyan">📝</div>
+          <div class="metric-info">
+            <h3 id="tests-count-val">12</h3>
+            <p>Tests Completed</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon emerald">💻</div>
+          <div class="metric-info">
+            <h3 id="coding-solved-val">8</h3>
+            <p>Coding Solved</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Radar Chart & AI Recommendations Row -->
+      <div class="analytics-grid">
+        
+        <!-- Radar Mastery Chart -->
+        <div class="glass-card" style="display: flex; flex-direction: column;">
+          <div class="section-title">
+            <h3>Placement Skill Radar</h3>
+            <span class="badge badge-primary">AI Skill Gap</span>
+          </div>
+          <div style="flex-grow: 1; min-height: 280px; position: relative;">
+            <canvas id="readiness-radar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- AI Weakness Recommendations -->
+        <div class="glass-card" style="display: flex; flex-direction: column;">
+          <div class="section-title">
+            <h3>AI Focus Recommendations</h3>
+            <a href="recommendations.html" class="badge badge-primary">View All →</a>
+          </div>
+          <div class="recommendations-list" id="dashboard-recs-container">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Practice Module Launchers -->
+      <div class="modules-section">
+        <div class="section-title">
+          <h2>Start Practice Sessions</h2>
+        </div>
+        <div class="modules-grid">
+          
+          <div class="module-card">
+            <div>
+              <div class="module-icon">💻</div>
+              <h3>Java Coding</h3>
+              <p>Practice Array, String, and Dynamic Programming algorithms with Java test cases.</p>
+            </div>
+            <a href="coding.html" class="btn btn-secondary btn-sm">Solve Coding Problems →</a>
+          </div>
+
+          <div class="module-card">
+            <div>
+              <div class="module-icon">📐</div>
+              <h3>Aptitude Practice</h3>
+              <p>Quantitative problems including Time & Work, Profit & Loss, Percentages, and Probability.</p>
+            </div>
+            <a href="aptitude.html" class="btn btn-secondary btn-sm">Start Aptitude Test →</a>
+          </div>
+
+          <div class="module-card">
+            <div>
+              <div class="module-icon">🧠</div>
+              <h3>Logical Reasoning</h3>
+              <p>Sharpen reasoning skills on Syllogisms, Blood Relations, and Coding-Decoding.</p>
+            </div>
+            <a href="reasoning.html" class="btn btn-secondary btn-sm">Start Reasoning Test →</a>
+          </div>
+
+          <div class="module-card">
+            <div>
+              <div class="module-icon">⚙️</div>
+              <h3>Technical MCQs</h3>
+              <p>Core subjects review: Operating Systems, DBMS, Networks, and OOP concepts.</p>
+            </div>
+            <a href="technical.html" class="btn btn-secondary btn-sm">Start Technical Test →</a>
+          </div>
+
+          <div class="module-card">
+            <div>
+              <div class="module-icon">🎙️</div>
+              <h3>Mock Interview</h3>
+              <p>Practice answering common HR and Technical interview questions with speech evaluation.</p>
+            </div>
+            <a href="interview.html" class="btn btn-secondary btn-sm">Start Interview Prep →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Recent Test History -->
+      <div class="glass-card" style="margin-top: 2rem;">
+        <div class="section-title">
+          <h3>Recent Test History</h3>
+          <a href="results.html" class="btn btn-outline btn-sm">View Analytics</a>
+        </div>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">
+                <th style="padding: 0.75rem 1rem;">Category</th>
+                <th style="padding: 0.75rem 1rem;">Score</th>
+                <th style="padding: 0.75rem 1rem;">Accuracy</th>
+                <th style="padding: 0.75rem 1rem;">Date</th>
+                <th style="padding: 0.75rem 1rem;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tests-table-body">
+              <!-- Populated dynamically by dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

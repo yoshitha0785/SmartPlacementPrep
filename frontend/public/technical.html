@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core CS Technical MCQs | Smart Placement Preparation System</title>
+  <meta name="description" content="Prepare for campus placement technical rounds with questions on DBMS, Operating Systems, Computer Networks, and OOP.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 860px) { .quiz-layout { grid-template-columns: 1fr; } }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 1rem; }
+    .palette-btn {
+      padding: 0.5rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .palette-btn.current { border-color: var(--primary); background: var(--primary-light); color: #fff; }
+    .palette-btn.answered { background: rgba(16, 185, 129, 0.2); border-color: var(--accent-emerald); color: #34D399; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem; }
+    .quiz-option-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .quiz-option-card:hover { border-color: var(--border-hover); background: var(--bg-tertiary); }
+    .quiz-option-card.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.15); }
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .quiz-option-card.selected .option-key { background: var(--primary); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link active">Technical</a></li>
+        <li><a href="interview.html" class="nav-link">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2>Core CS Technical MCQs</h2>
+          <p style="color: var(--text-secondary);">Test concepts across DBMS, Operating Systems, Networks, and OOP</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="background: var(--bg-secondary); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-weight: 700; font-family: var(--font-mono); color: #38BDF8;">
+            ⏱️ <span id="test-timer">10:00</span>
+          </div>
+          <button id="btn-submit-test" class="btn btn-primary btn-sm">Submit Test 🏁</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div style="display: flex; gap: 0.5rem;">
+              <span class="badge badge-primary" id="q-topic-badge">DBMS</span>
+              <span class="badge badge-warning" id="q-diff-badge">Medium</span>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">
+              Question <span id="q-number">1</span> of <span id="q-total">5</span>
+            </div>
+          </div>
+
+          <h3 id="q-title" style="font-size: 1.25rem; margin-bottom: 0.75rem;">Loading Question...</h3>
+          <p id="q-desc" style="color: var(--text-secondary); font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem;"></p>
+
+          <div class="quiz-options" id="q-options-container"></div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+            <button id="btn-prev-q" class="btn btn-secondary btn-sm">← Previous</button>
+            <button id="btn-next-q" class="btn btn-secondary btn-sm">Next →</button>
+          </div>
+        </div>
+
+        <div class="glass-card" style="height: fit-content;">
+          <h3>Question Palette</h3>
+          <div class="palette-grid" id="question-palette"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/technical.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+id,category,topic,difficulty,weight,recommended_time_min,prerequisites
+1,aptitude,Time and Work,medium,2,1.5,Ratios and Fractions
+2,aptitude,Profit and Loss,easy,1,1.0,Percentages
+3,aptitude,Percentages,easy,1,1.0,Basic Arithmetic
+4,aptitude,Probability,medium,2,1.5,Permutations and Combinations
+5,aptitude,Speed Time Distance,medium,2,1.5,Linear Equations
+6,reasoning,Blood Relations,easy,1,1.0,Family Tree Logic
+7,reasoning,Syllogisms,easy,1,1.0,Venn Diagrams
+8,reasoning,Coding-Decoding,medium,2,1.5,Alphabet Positions
+9,reasoning,Seating Arrangement,medium,2,1.5,Linear Logic
+10,reasoning,Number Series,easy,1,1.0,Patterns
+11,technical,DBMS,medium,1,1.0,SQL and Database Concepts
+12,technical,Operating Systems,easy,1,1.0,Computer Architecture
+13,technical,Computer Networks,easy,1,1.0,Internet Protocols
+14,technical,Data Structures,medium,2,1.5,Pointers and Arrays
+15,technical,Object Oriented Programming,easy,1,1.0,Classes and Objects
+16,coding,Arrays,easy,3,5.0,Loops and Array Indexing
+17,coding,Strings,easy,3,5.0,String Manipulation
+18,coding,Dynamic Programming,hard,5,10.0,Recursion and Memoization
+19,coding,Graphs,hard,5,10.0,Trees and BFS/DFS
+20,interview,System Design,medium,3,5.0,Databases and Caching

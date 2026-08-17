@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | Smart Placement Preparation System</title>
+  <meta name="description" content="Update your academic credentials, technical skills, programming languages, and target company preferences.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link">Technical</a></li>
+        <li><a href="interview.html" class="nav-link">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="max-width: 900px;">
+      
+      <div class="dashboard-header">
+        <div>
+          <h1>Student Profile & Placement Goals</h1>
+          <p>The AI recommendation engine tailors questions based on your profile details</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <span class="badge badge-warning" id="profile-streak-badge">5 Day Streak 🔥</span>
+          <span class="badge badge-primary" id="profile-readiness-badge">78.5% Readiness</span>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <form id="profile-form">
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="college_name">College / University Name</label>
+              <input type="text" id="college_name" class="form-input" placeholder="e.g. National Institute of Technology">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="degree">Degree</label>
+              <input type="text" id="degree" class="form-input" placeholder="e.g. B.Tech / B.E. / M.C.A.">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="branch">Branch / Major</label>
+              <input type="text" id="branch" class="form-input" placeholder="e.g. Computer Science and Engineering">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="graduation_year">Graduation Year</label>
+              <input type="number" id="graduation_year" class="form-input" placeholder="2026">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cgpa">CGPA (Scale of 10)</label>
+              <input type="number" step="0.01" id="cgpa" class="form-input" placeholder="8.75">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="programming_languages">Primary Programming Languages</label>
+            <input type="text" id="programming_languages" class="form-input" placeholder="e.g. Java, Python, C++">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="skills">Technical Skills (Comma Separated)</label>
+            <input type="text" id="skills" class="form-input" placeholder="e.g. Data Structures, Algorithms, SQL, Spring Boot, React, Git">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="target_companies">Target Companies</label>
+              <input type="text" id="target_companies" class="form-input" placeholder="e.g. Google, Amazon, Microsoft, TCS Digital">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="preferred_roles">Preferred Career Roles</label>
+              <input type="text" id="preferred_roles" class="form-input" placeholder="e.g. Software Development Engineer, Backend Dev">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bio">Career Objective / Bio</label>
+            <textarea id="bio" class="form-textarea" rows="3" placeholder="Brief statement about your career aspirations and technical interests..."></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+            <button type="submit" id="btn-save-profile" class="btn btn-primary btn-lg">
+              Save Profile Changes 💾
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

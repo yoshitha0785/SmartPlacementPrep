@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: placement_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./app/placement_prep.db
+      - SECRET_KEY=smart_placement_prep_super_secret_key_2026
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=1440
+      - CORS_ORIGINS=*
+    volumes:
+      - ./backend/app:/app/app
+      - ./ai:/app/ai
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:alpine
+    container_name: placement_frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    restart: unless-stopped

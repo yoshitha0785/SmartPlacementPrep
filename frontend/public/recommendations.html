@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recommendations & Skill Gap Analysis | Smart Placement Preparation System</title>
+  <meta name="description" content="Personalized AI recommendations, skill gap analysis against Tier 1 company benchmarks, and targeted study roadmaps.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="coding.html" class="nav-link">Coding IDE</a></li>
+        <li><a href="aptitude.html" class="nav-link">Aptitude</a></li>
+        <li><a href="reasoning.html" class="nav-link">Reasoning</a></li>
+        <li><a href="technical.html" class="nav-link">Technical</a></li>
+        <li><a href="interview.html" class="nav-link">Interview</a></li>
+        <li><a href="recommendations.html" class="nav-link active">AI Insights</a></li>
+      </ul>
+      <div class="nav-auth" id="nav-auth-container"></div>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container">
+      
+      <div class="dashboard-header">
+        <div>
+          <h2>AI Placement Diagnostic & Recommendations 🤖</h2>
+          <p>Machine-learning-driven weakness remediation tailored to your dream company tier</p>
+        </div>
+      </div>
+
+      <!-- Skill Gap Benchmark Card -->
+      <div class="glass-card" style="margin-bottom: 2.5rem;">
+        <div class="section-title">
+          <h3>Skill Gap vs. Target Tier Benchmark</h3>
+          <span class="badge badge-primary" id="overall-gap-status">Moderately Prepared</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+          Comparing your current average performance against Tier 1 Product benchmarks (Google, Microsoft, Amazon).
+        </p>
+
+        <div id="skill-gap-bars">
+          <!-- Populated by recommendations.js -->
+        </div>
+      </div>
+
+      <!-- AI Actionable Recommendations Grid -->
+      <div class="section-title">
+        <h3>Personalized Remediation Roadmaps</h3>
+        <span class="badge badge-primary">Machine Learning Model</span>
+      </div>
+      <div class="modules-grid" id="recommendations-grid">
+        <!-- Populated by recommendations.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/recommendations.js"></script>
+</body>
+</html>

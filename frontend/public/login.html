@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | Smart Placement Preparation System</title>
+  <meta name="description" content="Sign in to your placement preparation account to access mock tests, coding problems, and AI analytics.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <span>🚀</span>
+        <span>PlacementAI</span>
+      </a>
+      <div class="nav-auth">
+        <a href="register.html" class="btn btn-secondary btn-sm">Create Account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Welcome Back 👋</h1>
+        <p>Sign in to continue your placement preparation</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="username_or_email">Email or Username</label>
+          <input 
+            type="text" 
+            id="username_or_email" 
+            class="form-input" 
+            placeholder="student@placement.edu or demostudent" 
+            required 
+            value="demostudent"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input" 
+            placeholder="••••••••" 
+            required 
+            value="password123"
+          >
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          Sign In 🚀
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account yet? <a href="register.html">Sign Up</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+          Demo Account: <code>demostudent</code> / <code>password123</code>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
